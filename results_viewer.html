@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Simulation Results - Taller 3 GPICA</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .summary-box {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .figure-container {
+            background-color: white;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .figure-container h3 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .stat-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔬 Scientific Simulation Results</h1>
+    <p><strong>Taller 3 GPICA - Reproducible Computational Science</strong></p>
+    <p>Generated: February 14, 2026</p>
+
+    <div class="summary-box">
+        <h2>📊 Executive Summary</h2>
+        <p>This project implements a complete scientific workflow with data generation, analysis, and visualization using R and Git version control.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Random Walk Simulations</h4>
+                <div class="stat-value">50</div>
+                <div class="stat-label">Independent simulations, 100 steps each</div>
+            </div>
+            <div class="stat-card">
+                <h4>Mean Final Position</h4>
+                <div class="stat-value">-1.44</div>
+                <div class="stat-label">Not significantly different from 0 (p = 0.348)</div>
+            </div>
+            <div class="stat-card">
+                <h4>Growth Rate Estimate</h4>
+                <div class="stat-value">0.0497</div>
+                <div class="stat-label">True value: 0.0500 (R² = 0.646)</div>
+            </div>
+            <div class="stat-card">
+                <h4>Correlation Coefficient</h4>
+                <div class="stat-value">0.682</div>
+                <div class="stat-label">Strong positive correlation (R² = 0.465)</div>
+            </div>
+        </div>
+    </div>
+
+    <h2>📈 Visualizations</h2>
+
+    <div class="figure-container">
+        <h3>1. Random Walk Trajectories</h3>
+        <p>Individual random walk simulations showing stochastic behavior. Highlighted trajectories demonstrate the variety of paths possible.</p>
+        <img src="results/figures/random_walk_trajectories.png" alt="Random Walk Trajectories">
+    </div>
+
+    <div class="figure-container">
+        <h3>2. Aggregate Random Walk Statistics</h3>
+        <p>Mean, median, and interquartile range across all simulations over time. Shows the collective behavior pattern.</p>
+        <img src="results/figures/random_walk_statistics.png" alt="Random Walk Statistics">
+    </div>
+
+    <div class="figure-container">
+        <h3>3. Distribution of Final Positions</h3>
+        <p>Histogram and density plot of final positions from all simulations. Shapiro-Wilk test confirms normality.</p>
+        <img src="results/figures/final_positions_distribution.png" alt="Final Positions Distribution">
+    </div>
+
+    <div class="figure-container">
+        <h3>4. Exponential Growth Model</h3>
+        <p>Observed data (blue), true values (dashed), and fitted model (red). R² = 0.646 indicates good fit despite noise.</p>
+        <img src="results/figures/exponential_growth_fit.png" alt="Exponential Growth Fit">
+    </div>
+
+    <div class="figure-container">
+        <h3>5. Correlation Analysis</h3>
+        <p>Scatter plot with regression line showing strong positive correlation (r = 0.682) between variables X and Y.</p>
+        <img src="results/figures/correlation_analysis.png" alt="Correlation Analysis">
+    </div>
+
+    <div class="summary-box">
+        <h2>📁 Project Structure</h2>
+        <p>The project follows best practices for reproducible computational science:</p>
+        <ul>
+            <li><code>src/</code> - Modular functions (DRY principle)</li>
+            <li><code>scripts/</code> - Execution scripts (data generation, analysis, visualization)</li>
+            <li><code>data/raw/</code> - Original simulated data</li>
+            <li><code>data/processed/</code> - Analyzed results</li>
+            <li><code>results/figures/</code> - Publication-quality figures (300 DPI PNG)</li>
+            <li><code>results/tables/</code> - Summary statistics (CSV format)</li>
+        </ul>
+    </div>
+
+    <div class="summary-box">
+        <h2>🔄 Reproducibility</h2>
+        <p>All analyses use <code>seed = 42</code> ensuring complete reproducibility. The Git repository documents the entire development process with 11 commits.</p>
+        
+        <h3>To reproduce these results:</h3>
+        <pre style="background-color: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto;">
+# Execute complete pipeline
+Rscript scripts/01_generate_data.R
+Rscript scripts/02_process_data.R
+Rscript scripts/03_visualize_results.R
+
+# Or check project setup
+Rscript check_setup.R</pre>
+    </div>
+
+    <div class="summary-box">
+        <h2>📚 Statistical Results</h2>
+        <h3>Random Walk Hypothesis Test</h3>
+        <ul>
+            <li>H₀: Final positions = 0</li>
+            <li>t-statistic: -0.947</li>
+            <li>p-value: 0.348</li>
+            <li>95% CI: [-4.493, 1.615]</li>
+            <li><strong>Conclusion:</strong> Cannot reject null hypothesis - final positions not significantly different from zero</li>
+        </ul>
+
+        <h3>Exponential Growth Model</h3>
+        <ul>
+            <li>Estimated growth rate: 0.0497 (true: 0.0500)</li>
+            <li>Error: 0.6% - excellent parameter recovery</li>
+            <li>R²: 0.646 - model explains 64.6% of variance</li>
+        </ul>
+
+        <h3>Correlation Analysis</h3>
+        <ul>
+            <li>Pearson r: 0.682 (p < 0.001) - strong positive correlation</li>
+            <li>Spearman ρ: Similar results - relationship is linear</li>
+            <li>R²: 0.465 - X explains 46.5% of variance in Y</li>
+        </ul>
+    </div>
+
+    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #bdc3c7; text-align: center; color: #7f8c8d;">
+        <p>Generated by Scientific Simulation Pipeline | Taller 3 GPICA | February 14, 2026</p>
+        <p>Git Repository: 11 commits | R version 4.5 | All code in English</p>
+    </footer>
+</body>
+</html>
