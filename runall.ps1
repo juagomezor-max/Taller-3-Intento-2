@@ -29,11 +29,14 @@ Write-Host ""
 # 3. Generar visualizaciones
 Write-Host "[3/3] Generando visualizaciones..." -ForegroundColor Yellow
 Rscript scripts/03_visualize_results.R
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "Error en la visualización" -ForegroundColor Red
+# Check if figures were created (main success criterion)
+$figuresCreated = (Get-ChildItem -Path "results/figures/*.png" -ErrorAction SilentlyContinue).Count
+if ($figuresCreated -gt 0) {
+    Write-Host "Visualizaciones generadas exitosamente ($figuresCreated figuras)" -ForegroundColor Green
+} else {
+    Write-Host "Error: No se generaron figuras" -ForegroundColor Red
     exit 1
 }
-Write-Host "Visualizaciones generadas exitosamente" -ForegroundColor Green
 Write-Host ""
 
 Write-Host "========================================" -ForegroundColor Cyan

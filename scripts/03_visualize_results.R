@@ -172,7 +172,7 @@ for (fig in figure_inventory$Figure) {
   cat(sprintf("  - %s\n", fig))
 }
 cat("\nAll figures saved at:\n")
-cat(sprintf("  Resolution: %dx%d pixels at %d DPI\n", 
+cat(sprintf("  Resolution: %.0f x %.0f pixels at %d DPI\n", 
             FIGURE_WIDTH * FIGURE_DPI / 2.54, 
             FIGURE_HEIGHT * FIGURE_DPI / 2.54, 
             FIGURE_DPI))
