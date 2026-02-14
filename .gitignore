@@ -1,0 +1,41 @@
+# R files
+.Rhistory
+.RData
+.Rproj.user
+*.Rproj
+.Rapp.history
+.httr-oauth
+
+# Session Data files
+.RData
+.RDataTmp
+
+# R Environment Variables
+.Renviron
+.Rprofile
+
+# renv library and lock file
+renv/library/
+renv/local/
+renv/staging/
+
+# Output files
+*.log
+*.csv
+*.png
+*.pdf
+*.html
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Temporary files
+*~
+*.tmp
+*.temp
+*.swp
+*.swo
