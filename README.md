@@ -41,24 +41,71 @@ renv::restore()
 ```
 
 ### Paquetes Principales
-- `ggplot2`: Visualización de datos
-- `dplyr`: Manipulación de datos
-- [Agregar otros paquetes según sea necesario]
+- `ggplot2`: Data visualization
+- `dplyr`: Data manipulation and transformation
+- `tidyr`: Data tidying
+- `readr`: Fast reading of delimited files
+- `patchwork`: Combining multiple plots (optional)
 
 ## Instalación
 
-1. Clonar el repositorio
-2. Abrir R en el directorio del proyecto
-3. Ejecutar `renv::restore()` para instalar las dependencias
-4. Ejecutar `runall.ps1` para reproducir el análisis completo
+1. Clone the repository
+2. Open R in the project directory
+3. Run `renv::restore()` to install dependencies
+4. Execute `runall.ps1` to reproduce the complete analysis
 
 ## Uso
 
-Para ejecutar el pipeline completo:
+### Execute Complete Pipeline
+
+To run the entire analysis pipeline:
 
 ```powershell
 .\runall.ps1
 ```
+
+### Execute Individual Scripts
+
+Run scripts separately for specific tasks:
+
+```powershell
+# 1. Generate simulated data
+Rscript scripts/01_generate_data.R
+
+# 2. Process and analyze data
+Rscript scripts/02_process_data.R
+
+# 3. Create visualizations
+Rscript scripts/03_visualize_results.R
+```
+
+## Script Descriptions
+
+### 01_generate_data.R
+Generates three types of simulated data:
+- **Random Walk**: 50 independent simulations with 100 steps each
+- **Exponential Growth**: Growth model with noise (n=100)
+- **Correlated Data**: Bivariate normal with r=0.7 (n=200)
+
+All simulations use seed=42 for reproducibility.
+
+### 02_process_data.R
+Performs statistical analysis on generated data:
+- Calculates summary statistics for random walks
+- Fits exponential growth model via linear regression
+- Performs correlation and regression analysis
+- Conducts hypothesis tests
+- Generates summary tables (CSV format)
+
+### 03_visualize_results.R
+Creates publication-quality figures:
+- Random walk trajectories and aggregate statistics
+- Distribution of final positions
+- Exponential growth model fit
+- Correlation scatter plot with regression line
+- Composite figure combining key results
+
+All figures saved at 300 DPI in PNG format.
 
 ## Principios de Diseño
 
